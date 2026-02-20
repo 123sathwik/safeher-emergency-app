@@ -1,0 +1,75 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+
+    <application>
+        
+        <activity 
+            android:name=".ui.EmergencyActivity"
+            android:launchMode="singleTop" />
+
+        <activity 
+            android:name=".ui.SosConfirmationActivity"
+            android:theme="@style/Theme.SafeHer"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true" />
+
+        <service
+            android:name=".services.VoiceEmergencyService"
+            android:foregroundServiceType="microphone"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service
+            android:name=".services.FallDetectionService"
+            android:foregroundServiceType="specialUse"
+            android:enabled="true"
+            android:exported="false" />
+
+        <service
+            android:name=".services.BackgroundLocationService"
+            android:foregroundServiceType="location"
+            android:exported="false"/>
+
+        <service
+            android:name=".services.EmergencyTrackingService"
+            android:foregroundServiceType="location"
+            android:exported="false"/>
+
+        <service
+            android:name=".services.SilentSosService"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <receiver
+            android:name=".receivers.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".receivers.PowerButtonReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.SCREEN_ON" />
+                <action android:name="android.intent.action.SCREEN_OFF" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>

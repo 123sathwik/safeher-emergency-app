@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Live SOS Tracking</title>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #121212;
+            color: white;
+            overflow: hidden;
+        }
+        #alert-banner {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: #FF5252;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+        #status {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(0,0,0,0.8);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .loading-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="alert-banner">
+        <span>🚨</span> Live Location Tracking Active
+    </div>
+
+    <div id="map"></div>
+
+    <div id="status" class="loading-pulse">
+        Waiting for user location...
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="importmap">
+        {
+          "imports": {
+            "firebase/app": "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js",
+            "firebase/firestore": "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"
+          }
+        }
+    </script>
+
+    <script type="module" src="app.js"></script>
+    
+    <!-- Google Maps API (Replace YOUR_API_KEY if needed, using same key as Android) -->
+    <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBnNf2DQdpsfwCwMPSHomSTWpmNOqr9unU&callback=initMap"></script>
+
+</body>
+</html>

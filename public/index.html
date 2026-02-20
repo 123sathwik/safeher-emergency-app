@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>SafeHer Live Tracking</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+    }
+
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="map"></div>
+
+  <script>
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCi8jgqp7L1b2eRjLJHpQLVuBWo3Dd9gVI",
+      authDomain: "safeher-a1857.firebaseapp.com",
+      projectId: "safeher-a1857",
+      storageBucket: "safeher-a1857.firebasestorage.app",
+      messagingSenderId: "942198687955",
+      appId: "1:942198687955:web:eef965648a7b0be882ec26",
+      measurementId: "G-35MBHMQKVN"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get("id");
+
+    let map, marker;
+
+    function initMap(lat, lng) {
+      map = new google.maps.Map(document.getElementById("map"), {
+        zoom: 16,
+        center: { lat, lng }
+      });
+
+      marker = new google.maps.Marker({
+        position: { lat, lng },
+        map
+      });
+    }
+
+    db.collection("liveLocations")
+      .doc(userId)
+      .onSnapshot(doc => {
+        if (doc.exists) {
+          const d = doc.data();
+
+          if (!map) {
+            initMap(d.latitude, d.longitude);
+          } else {
+            marker.setPosition({
+              lat: d.latitude,
+              lng: d.longitude
+            });
+            map.panTo({
+              lat: d.latitude,
+              lng: d.longitude
+            });
+          }
+        }
+      });
+
+  </script>
+
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCrPYjEd3_yZKbGHHL9sf7y4MQm1dNHtyI"></script>
+
+</body>
+
+</html>

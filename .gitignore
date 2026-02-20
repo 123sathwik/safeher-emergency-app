@@ -1,0 +1,35 @@
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local configuration
+local.properties
+
+# Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Firebase sensitive files
+google-services.json
+
+# Keystore
+*.jks
+*.keystore
+
+# Kotlin cache
+.kotlin/
+
+# Generated files
+captures/
+.externalNativeBuild/
+.cxx/
